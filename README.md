@@ -11,12 +11,11 @@
 ## خط الإنتاج: كيف تعمل الأدوات معاً
 
 <pre dir="ltr">
-  [1] Scripts            ->  [2] Audio               ->  [3] Visuals        ->  [4] Video_Automation
-      local LLM writes       TTS voice over              image generation       assembly: FFmpeg + MoviePy
-      the script             noise cleanup               background removal     auto cuts + subtitles
-                             Whisper -> timings
+ [1] Scripts       -> [2] Audio         -> [3] Visuals      -> [4] Video_Automation
+     local LLM          TTS voice over       image generation     FFmpeg + MoviePy
+     writes script      cleanup + Whisper    background removal   cuts + subtitles
 
-  script.txt             ->  voice.wav + voice.srt   ->  frames/001.jpg ... ->  final.mp4
+ script.txt        -> voice.wav + voice.srt -> frames/001.jpg -> final.mp4
 </pre>
 
 الفكرة العملية: كل مرحلة تُنتج ملفاً على القرص، والمرحلة التالية تقرأه. لا يوجد "سحر" مخفي بين المراحل، وهذا ما يجعل الإصلاح سهلاً: لو خرج الصوت سيئاً تعيد المرحلة الثانية فقط، ولا تعيد كتابة السكربت.
