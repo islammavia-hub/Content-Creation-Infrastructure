@@ -78,14 +78,14 @@
 
 ## كيف تُغلق الدائرة
 
-```
-script.txt      →  Audio: TTS  →  voice.wav
-                                →  Whisper  →  voice.srt
-Visuals: images →  frames/001.jpg ...
-                                ↓
-                     MoviePy / FFmpeg
-                                ↓
-                          final.mp4  (فيديو جاهز للنشر)
-```
+<pre dir="ltr">
+  script.txt      ->  Audio: TTS   ->  voice.wav
+                                      ->  Whisper        ->  voice.srt
+  images/         ->  frames/001.jpg, frames/002.jpg ...
+                                              |
+                       MoviePy / FFmpeg  (images + voice + subtitles)
+                                              |
+                                          final.mp4
+</pre>
 
 </div>
