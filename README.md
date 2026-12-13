@@ -10,14 +10,14 @@
 
 ## خط الإنتاج: كيف تعمل الأدوات معاً
 
-```
-[1] الفكرة والسكربت          [2] الصوت                    [3] الصور                 [4] الفيديو
-    Scripts          ──►         Audio           ──►        Visuals        ──►        Video_Automation
-    نموذج لغوي محلي              تعليق صوتي (TTS)            توليد صور                تجميع + ترجمة + مونتاج
-    يكتب السكربت          ──►    تنظيف الصوت          ──►    إزالة الخلفية     ──►    FFmpeg + MoviePy
-                                 تحويل الكلام إلى نص          تحسين الجودة             حذف الصمت آلياً
-                                 مع توقيتات (Whisper)                                  ملف نهائي جاهز
-```
+<pre dir="ltr">
+  [1] Scripts            ->  [2] Audio               ->  [3] Visuals        ->  [4] Video_Automation
+      local LLM writes       TTS voice over              image generation       assembly: FFmpeg + MoviePy
+      the script             noise cleanup               background removal     auto cuts + subtitles
+                             Whisper -> timings
+
+  script.txt             ->  voice.wav + voice.srt   ->  frames/001.jpg ... ->  final.mp4
+</pre>
 
 الفكرة العملية: كل مرحلة تُنتج ملفاً على القرص، والمرحلة التالية تقرأه. لا يوجد "سحر" مخفي بين المراحل، وهذا ما يجعل الإصلاح سهلاً: لو خرج الصوت سيئاً تعيد المرحلة الثانية فقط، ولا تعيد كتابة السكربت.
 
